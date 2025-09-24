@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluetooth Control - Stero Sonic</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            max-width: 900px;
+            padding: 30px;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .section {
+            background: #fff;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button Styling */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover actions for all buttons */
+        .btn:hover {
+            background-color: #218838;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(1, 14, 6, 0.3);
+        }
+
+        .btn:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* Widgets Styling */
+        select, input[type="range"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .slider-label {
+            display: block;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            color: white;
+            background-color: #28a745;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .spinner {
+            display: none;
+            width: 32px;
+            height: 32px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Tooltip Styling */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 140px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -70px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Pair IoT Section -->
+        <div class="section">
+            <h2>Bluetooth Control</h2>
+            <div class="tooltip">
+                <button class="btn" id="pairBtn" onclick="pairIoT()">Pair IoT</button>
+                <span class="tooltiptext">Click to pair with your device</span>
+            </div>
+            <div id="pairSpinner" class="spinner"></div>
+            <div id="pairSuccess" class="success-message">Paired successfully!</div>
+        </div>
+
+        <!-- Fetch Data Section -->
+        <div class="section">
+            <button class="btn" id="fetchBtn" onclick="fetchData()">Fetch Data</button>
+            <div id="fetchSpinner" class="spinner"></div>
+            <div id="fetchSuccess" class="success-message">Fetched successfully!</div>
+            <div id="sensorData" style="display:none;">
+                <h3>Real-time Sensor Data</h3>
+                <p>Nitrogen: <span id="sensorNitrogen">65 kg/ha</span></p>
+                <p>Phosphorus: <span id="sensorPhosphorus">45 kg/ha</span></p>
+                <p>Potassium: <span id="sensorPotassium">70 kg/ha</span></p>
+                <p>Moisture Level: <span id="sensorMoisture">28%</span></p>
+            </div>
+        </div>
+
+        <!-- Update Moisture Section with Slider -->
+        <div class="section">
+            <h2>Update Moisture Level</h2>
+            <label for="stageSelect">Choose the stage:</label>
+            <select id="stageSelect" onchange="updateMoistureFromStage()">
+                <!-- Stages will be dynamically populated -->
+            </select>
+
+            <div class="slider-label">Adjust Moisture Level:</div>
+            <input type="range" id="moistureSlider" min="10" max="100" value="50" oninput="showSliderValue(this.value)">
+            <span id="sliderValue">50%</span>
+
+            <button class="btn" id="updateBtn" onclick="updateMoisture()">Update</button>
+            <div id="updateSpinner" class="spinner"></div>
+            <div id="updatedMoisture" class="success-message">Moisture level updated!</div>
+            <div id="newValues" style="display:none;">
+                <h3>Updated Moisture Level</h3>
+                <p>Moisture Level: <span id="updatedMoistureValue">-</span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Show slider value dynamically
+        function showSliderValue(value) {
+            document.getElementById("sliderValue").innerText = value + "%";
+        }
+
+        // Function to show success messages and hide them after 3 seconds
+        function showMessage(id) {
+            document.getElementById(id).style.display = "block";
+            setTimeout(() => {
+                document.getElementById(id).style.display = "none";
+            }, 3000);
+        }
+
+        // Function to show a spinner during an action
+        function showSpinner(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        // Function to hide a spinner after an action
+        function hideSpinner(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Disable button temporarily to prevent multiple clicks
+        function disableButton(button, duration) {
+            button.disabled = true;
+            setTimeout(() => {
+                button.disabled = false;
+            }, duration);
+        }
+
+        // Simulate Pair IoT process
+        function pairIoT() {
+            const pairButton = document.getElementById("pairBtn");
+            disableButton(pairButton, 3000);
+            showSpinner("pairSpinner");
+
+            setTimeout(() => {
+                hideSpinner("pairSpinner");
+                showMessage("pairSuccess");
+            }, 2000);
+        }
+
+        // Simulate fetching sensor data
+        function fetchData() {
+            const fetchButton = document.getElementById("fetchBtn");
+            disableButton(fetchButton, 3000);
+            showSpinner("fetchSpinner");
+
+            setTimeout(() => {
+                hideSpinner("fetchSpinner");
+                showMessage("fetchSuccess");
+                document.getElementById("sensorData").style.display = "block";
+            }, 2000);
+        }
+
+        // Simulate updating moisture level
+        function updateMoisture() {
+            const updateButton = document.getElementById("updateBtn");
+            disableButton(updateButton, 3000);
+            showSpinner("updateSpinner");
+
+            setTimeout(() => {
+                hideSpinner("updateSpinner");
+                const newMoistureLevel = document.getElementById("moistureSlider").value;
+                document.getElementById("updatedMoistureValue").innerText = newMoistureLevel + "%";
+                document.getElementById("newValues").style.display = "block";
+            }, 2000);
+        }
+
+        // Predefined moisture levels for each stage
+        const stageMoistureLevels = {
+            "Seed": 30,
+            "Germination": 40,
+            "Seedling": 50,
+            "Vegetative Growth": 60,
+            "Budding": 65,
+            "Flowering": 70,
+            "Fruiting": 75,
+            "Yielding": 80
+        };
+
+        // Populate the crop stages dynamically
+        const cropStages = Object.keys(stageMoistureLevels);
+
+        function populateStages() {
+            const stageSelect = document.getElementById("stageSelect");
+            cropStages.forEach(stage => {
+                const option = document.createElement("option");
+                option.value = stage;
+                option.text = stage;
+                stageSelect.add(option);
+            });
+        }
+
+        // Update moisture based on the selected crop stage
+        function updateMoistureFromStage() {
+            const selectedStage = document.getElementById("stageSelect").value;
+            const moistureValue = stageMoistureLevels[selectedStage];
+            document.getElementById("moistureSlider").value = moistureValue;
+            showSliderValue(moistureValue);
+        }
+
+        // Call the function to populate the stages on page load
+        window.onload = populateStages;
+    </script>
+
+</body>
+</html>

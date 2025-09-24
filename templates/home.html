@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stero Sonic - Smart Irrigation for Precision Farming</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #388e3c;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #2c6b2f;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        .grid-item {
+            text-align: center;
+        }
+        img {
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        img:hover {
+            transform: scale(1.1);
+        }
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Stero Sonic - Smart Irrigation for Precision Farming</h1>
+    </header>
+
+    <!-- Grid Layout for Content -->
+    <div class="grid-container">
+        <div class="grid-item">
+            <a href="{{ url_for('cropstages') }}">
+                <img border="0" alt="Crop Stages Data" src="https://png.pngtree.com/png-clipart/20201224/ourmid/pngtree-original-hand-painted-crop-wheat-png-image_2611830.jpg" width="100" height="100">
+                <p>Crop Stages Data</p>
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="{{ url_for('sensors_data') }}">
+                <img border="0" alt="Sensor data" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuLj3j87-zesVxmVcTM9cM34rDV0NRVGZXLg&s" width="100" height="100">
+                <p>Sensors Data</p>
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="{{ url_for('weather') }}">
+                <img border="0" alt="Weather data" src="https://i.pinimg.com/originals/77/0b/80/770b805d5c99c7931366c2e84e88f251.png" width="100" height="100">
+                <p>Weather Data</p>
+            </a>
+        </div>
+        <div class="grid-item">
+            <form action="{{ url_for('rainprediction') }}" method="POST">
+               <input type="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxARiz_HIbpKFA_ynXZ1Xa9wMvJpWmlBb8dA&s" alt="Rain prediction" width="100" height="100">
+            </form>
+            <p>Rain Prediction</p>
+        </div>
+
+        <div class="grid-item">
+            <a href="{{ url_for('bluetooth') }}">
+                <img border="0" alt="Bluetooth control" src="https://png.pngtree.com/element_our/20200702/ourmid/pngtree-blue-bluetooth-logo-image_2291218.jpg" width="100" height="100">
+                <p>Bluetooth Control</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

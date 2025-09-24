@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #a3ccb1;
+            color: rgb(12, 21, 13);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .weather-container {
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+            padding: 20px;
+            background-color: #129759;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+        }
+
+        .weather-box {
+            background-color: #f0f4f7;
+            border: 2px solid #0b5d34;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 20px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .weather-box:hover {
+            background-color: #e0ebf5;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .weather-box:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* From Uiverse.io by Allyhere */
+        .btn-donate {
+          --clr-font-main: hsla(0 0% 20% / 100);
+          --btn-bg-1: hsla(194 100% 69% / 1);
+          --btn-bg-2: hsla(217 100% 56% / 1);
+          --btn-bg-color: hsla(360 100% 100% / 1);
+          --radii: 0.5em;
+          cursor: pointer;
+          padding: 0.9em 1.4em;
+          min-width: 120px;
+          min-height: 44px;
+          font-size: var(--size, 1rem);
+          font-weight: 500;
+          transition: 0.8s;
+          background-size: 280% auto;
+          background-image: linear-gradient(
+            325deg,
+            var(--btn-bg-2) 0%,
+            var(--btn-bg-1) 55%,
+            var(--btn-bg-2) 90%
+          );
+          border: none;
+          border-radius: var(--radii);
+          color: var(--btn-bg-color);
+          box-shadow:
+            0px 0px 20px rgba(71, 184, 255, 0.5),
+            0px 5px 5px -1px rgba(58, 125, 233, 0.25),
+            inset 4px 4px 8px rgba(175, 230, 255, 0.5),
+            inset -4px -4px 8px rgba(19, 95, 216, 0.35);
+        }
+
+        .btn-donate:hover {
+          background-position: right top;
+        }
+
+        .btn-donate:is(:focus, :focus-visible, :active) {
+          outline: none;
+          box-shadow:
+            0 0 0 3px var(--btn-bg-color),
+            0 0 0 6px var(--btn-bg-2);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .btn-donate {
+            transition: linear;
+          }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="weather-container">
+        <h1>Current Weather</h1>
+        <div class="weather-box">Temperature: {{ data.temperature }}°C</div>
+        <div class="weather-box">Description: {{ data.description }}</div>
+        <div class="weather-box">Humidity: {{ data.humidity }}%</div>
+        <div class="weather-box">Wind Speed: {{ data.wind }} km/h</div>
+        <div class="weather-box">Precipitation: {{ data.precip }} mm</div>
+        <div class="weather-box">Precipitation Cover: {{ data.precipcover }}%</div>
+        <div class="weather-box">Pressure: {{ data.pressure }} hPa</div>
+        <div class="weather-box">Cloud Cover: {{ data.cloudcover }}%</div>
+    </div>
+</body>
+</html>

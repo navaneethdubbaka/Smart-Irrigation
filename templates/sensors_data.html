@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stero Sonic - Smart Irrigation for Precision Farming</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .section {
+            background: #fff;
+            margin: 10px 0;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+        }
+        .data-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .data-box div {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background-color: #e7f3ff;
+            margin: 5px;
+            border-radius: 5px;
+        }
+        @media (max-width: 768px) {
+            .data-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- NPK and Moisture Levels Section -->
+    <div class="section">
+        <h2>Required NPK & Moisture Levels</h2>
+        <div id="npkMoistureValues">
+            <p>Nitrogen: <span id="requiredNitrogen">60-120 kg/ha</span></p>
+            <p>Phosphorus: <span id="requiredPhosphorus">30-60 kg/ha</span></p>
+            <p>Potassium: <span id="requiredPotassium">40-80 kg/ha</span></p>
+            <p>Moisture Level: <span id="requiredMoisture">20-30%</span></p>
+        </div>
+    </div>
+
+    <!-- Sensor Data Display Section -->
+    <div class="section">
+        <h2>Real-time Sensor Data</h2>
+        <div class="data-box">
+            <div>
+                <h4>Soil Moisture Level</h4>
+                <p id="currentMoisture">28%</p>
+            </div>
+            <div>
+                <h4>Nitrogen</h4>
+                <p id="currentNitrogen">65 kg/ha</p>
+            </div>
+            <div>
+                <h4>Phosphorus</h4>
+                <p id="currentPhosphorus">45 kg/ha</p>
+            </div>
+            <div>
+                <h4>Potassium</h4>
+                <p id="currentPotassium">70 kg/ha</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fertilizer Recommendation Tab -->
+    <div class="section">
+        <h2>Fertilizer Recommendations</h2>
+        <p>Based on the NPK values, we recommend the following:</p>
+        <p id="fertilizerRecommendation">Use Urea (46-0-0) at 54 kg/ha for Nitrogen deficit.</p>
+    </div>
+
+    <!-- NPK Levels Chart -->
+    <div class="section">
+        <h2>NPK Levels Chart</h2>
+        <canvas id="npkChart"></canvas>
+    </div>
+
+    <script>
+        // Defining the NPK and Moisture levels
+        var nitrogen = '60-120 kg/ha';
+        var phosphorus = '30-60 kg/ha';
+        var potassium = '40-80 kg/ha';
+        var moisture = '20-30%';
+
+        // Update the displayed required NPK and Moisture values
+        document.getElementById("requiredNitrogen").innerText = nitrogen;
+        document.getElementById("requiredPhosphorus").innerText = phosphorus;
+        document.getElementById("requiredPotassium").innerText = potassium;
+        document.getElementById("requiredMoisture").innerText = moisture;
+
+        // Initialize the NPK Levels Chart
+        window.onload = function() {
+            const ctx = document.getElementById('npkChart').getContext('2d');
+            const npkChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Nitrogen', 'Phosphorus', 'Potassium'],
+                    datasets: [{
+                        label: 'Current Levels',
+                        data: [65, 45, 70], // Example data, replace with actual sensor values
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Target Levels',
+                        data: [90, 45, 60], // Example target values, adjust as needed
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'kg/ha'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
